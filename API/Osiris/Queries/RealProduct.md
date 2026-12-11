@@ -1,0 +1,36 @@
+### Description
+
+Returns the `_Product` of `_A` and `_B`.
+
+### Full Definitions
+
+`query RealProduct((REAL)_A, (REAL)_B, [out](REAL)_Product)`
+
+### Example(s)
+
+```
+QRY
+QRY_END_MorphicPool_GetTimeDifference((CHARACTER)_Player)
+AND
+GetDistanceTo(_Player, _RapidMindMeldDistancePoint, _PlayerDistance)
+AND
+DB_END_MorphicPool_RapidMindMeldMaxDistance(_MaxDistance)
+AND
+RealDivide(_PlayerDistance, _MaxDistance, _NormalizedDistance)
+AND
+DB_END_MorphicPool_ActiveRapidMindMeldStartTime(_MaxTime)
+AND
+IntegerToReal(_MaxTime, _RealMaxTime)
+AND
+RealProduct(_NormalizedDistance, _RealMaxTime, _RealAdjustedTime)
+AND
+RealToInteger(_RealAdjustedTime, _AdjustedTime)
+THEN
+PROC_END_MorphicPool_SetAdjustedTime(_AdjustedTime);
+```
+
+### Links
+
+- [BG3 Search Engine](https://bg3.norbyte.dev/search?q=type%3Aosiris+RealProduct)
+- [BG3 Modding Wiki](https://docs.baldursgate3.game/index.php?title=RealProduct)
+- [Source](https://docs.baldursgate3.game/index.php?title=RealProduct)

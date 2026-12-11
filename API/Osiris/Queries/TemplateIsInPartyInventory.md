@@ -1,0 +1,39 @@
+### Description
+
+Returns the `_CountMoved` of items of the given `_ItemTemplate` in the party’s inventory. These items can all be optionally moved to to the provided `_Character` if `_MoveAndReport` is set to **1**.
+
+You need to provide a `_Character` even if you do not want to move the items.
+
+**Return Values:**
+
+- `_CountMoved`: the number of instances of the given template in the inventory, can be **0**.
+
+### Further Information
+
+`_InventoryHolder` can be a character or an item.
+
+Note this query is very rarely used, [TemplateGetCountInMagicPockets](TemplateGetCountInMagicPockets.md) is preferred.
+
+### Full Definitions
+
+`query TemplateIsInPartyInventory((ITEMROOT)_ItemTemplate, (CHARACTER)_Character, [out](INTEGER)_CountMoved, (INTEGER)_MoveAndReport)`
+
+### Example(s)
+
+```
+//Items will not be moved because _MoveAndReport is 0
+IF
+FlagSet((FLAG)CheckForItemX_00000000-0000-0000-0000-000000000000), _Character, _)
+AND
+TemplateIsInPartyInventory(ItemXTemplate_00000000-0000-0000-0000-000000000000, _Character, _CountMoved, 0)
+AND
+_Count >= 1
+THEN
+//Do whatever you want with the item
+```
+
+### Links
+
+- [BG3 Search Engine](https://bg3.norbyte.dev/search?q=type%3Aosiris+TemplateIsInPartyInventory)
+- [BG3 Modding Wiki](https://docs.baldursgate3.game/index.php?title=TemplateIsInPartyInventory)
+- [Source](https://docs.baldursgate3.game/index.php?title=TemplateIsInPartyInventory)

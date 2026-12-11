@@ -1,0 +1,21 @@
+### Full Definitions
+
+`khonsu function GreatWeaponMaster(entity)`
+
+```lua
+function GreatWeaponMaster(entity)
+    local entity = entity or context.Source
+    local weapon = context.AttackWeapon
+
+    local isHeavy = HasWeaponProperty(WeaponProperties.Heavy, weapon)
+    local isTwoHanded = HasWeaponProperty(WeaponProperties.Twohanded, weapon)
+    local isMelee = HasWeaponProperty(WeaponProperties.Melee, weapon)
+    local isVersatile = HasWeaponProperty(WeaponProperties.Versatile, weapon)
+    local isOffhandMelee = WieldingWeapon('Melee', true, false, entity)
+    local isOffhandAmmunition = WieldingWeapon('Ammunition', true, false, entity)
+    local hasShield = HasShieldEquipped(entity)
+
+    return IsProficientWith(entity, weapon) & ((isTwoHanded & isMelee) | (isVersatile & ~isOffhandMelee & ~isOffhandAmmunition & ~hasShield))
+end
+```
+[Source](https://bg3.norbyte.dev/search?iid=Mods/Shared/Scripts/thoth/helpers/CommonConditions.khn)
